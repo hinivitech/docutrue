@@ -79,7 +79,7 @@ doc = DocuTrueClient("http://localhost:8000")
 r = doc.check_document_type("upload.pdf", "aadhaar_front")
 print(r["matches"], "-", r["message"])          # True - "Yes — this is an Aadhaar."
 
-print(doc.check_candidate(["aadhaar.jpg", "pan.jpg"])["verdict"])   # consistent / inconsistent
+print(doc.verify_aadhaar_qr("aadhaar.jpg")["signature_valid"])     # True / False (offline)
 ```
 
 Full SDK reference: [`client-sdk/README.md`](client-sdk/README.md).
